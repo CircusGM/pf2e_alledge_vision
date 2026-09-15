@@ -25,6 +25,9 @@ Hooks.once("ready", () => {
   if (game.system.id !== "pf2e" || ![13, 14].includes(game.release.generation)) {
     return warn("unsupported", "This module requires PF2e on Foundry v13 or v14.");
   }
+  if (!game.modules.get("lib-wrapper")?.active || typeof globalThis.libWrapper?.register !== "function") {
+    return warn("lib-wrapper", "Enable the required libWrapper module and reload. Vision and hearing changes were not installed.");
+  }
   const fc = foundry.canvas;
   const TokenClass = CONFIG.Token.objectClass;
   const hearingMode = CONFIG.Canvas.detectionModes.hearing;

@@ -1,12 +1,10 @@
-/** Cooperative wrapper, with libWrapper integration when installed. */
+import { MODULE_ID } from "./settings.js";
+
+/** Register method wrappers through libWrapper. */
 export function wrapMethod(path, object, method, wrapper, type = "WRAPPER") {
   if (typeof object?.[method] !== "function") throw new Error(`Missing API: ${path}`);
-  if (globalThis.libWrapper?.register) {
-    libWrapper.register("pf2e-all-edge-vision", path, wrapper, type);
-  } else {
-    const original = object[method];
-    object[method] = function (...args) {
-      return wrapper.call(this, original.bind(this), ...args);
-    };
+  if (typeof globalThis.libWrapper?.register !== "function") {
+    throw new Error("libWrapper is required to register module wrappers");
   }
+  libWrapper.register(MODULE_ID, path, wrapper, type);
 }

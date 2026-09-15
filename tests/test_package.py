@@ -42,6 +42,8 @@ class PackageTests(unittest.TestCase):
                 manifest_bytes = (self.root / "dist/module.json").read_bytes()
                 manifest = json.loads(manifest_bytes)
                 self.assertEqual(manifest["version"], "0.2.3")
+                dependencies = {entry["id"]: entry for entry in manifest["relationships"]["requires"]}
+                self.assertEqual(dependencies["lib-wrapper"]["compatibility"]["minimum"], "1.13.5.1")
                 self.assertEqual(manifest["manifest"], "https://github.com/CircusGM/test-module/releases/latest/download/module.json")
                 self.assertEqual(manifest["download"], f"https://github.com/CircusGM/test-module/releases/download/{tag}/module.zip")
                 self.assertNotIn(b"#{", manifest_bytes)
