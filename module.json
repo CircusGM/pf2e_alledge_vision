@@ -1,0 +1,43 @@
+{
+  "id": "pf2e-all-edge-vision",
+  "title": "PF2e All-Edge Vision & Known Enemy Hearing",
+  "description": "See around corners with expanded vision from your token's edges, and hear the locations of previously seen enemies in Pathfinder Second Edition.",
+  "version": "#{VERSION}#",
+  "compatibility": {
+    "minimum": "13",
+    "maximum": "14"
+  },
+  "authors": [
+    {
+      "name": "CircusGM",
+      "discord": "Malvargr"
+    }
+  ],
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "7.0.0"
+        },
+        "manifest": "https://github.com/foundryvtt/pf2e/releases/download/latest/system.json"
+      }
+    ],
+    "recommends": [
+      {
+        "id": "lib-wrapper",
+        "type": "module",
+        "manifest": "https://github.com/ruipin/fvtt-lib-wrapper/releases/latest/download/module.json"
+      }
+    ]
+  },
+  "download": "#{DOWNLOAD}#",
+  "manifest": "#{MANIFEST}#",
+  "url": "#{URL}#",
+  "license": "LICENSE",
+  "readme": "README.md"
+}
