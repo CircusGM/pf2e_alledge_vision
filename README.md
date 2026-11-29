@@ -1,6 +1,6 @@
 # PF2e All-Edge Vision & Known Enemy Hearing
 
-Expanded vision and hearing of previously seen enemies for **PF2e on Foundry VTT 13–14**. Requires **libWrapper 1.13.5.1+**, Token Vision, and PF2e Rules-Based Vision. Expanded vision requires a square grid. V13 tested; V14 runtime testing pending.
+Expanded vision and hearing of previously seen enemies for **PF2e on Foundry VTT**. Requires **libWrapper 1.13.5.1+**, Token Vision, and PF2e Rules-Based Vision. Expanded vision requires a square grid.
 
 ## Vision and PF2e RAW
 

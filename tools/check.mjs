@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 const manifest = JSON.parse(readFileSync("module.json", "utf8"));
 assert.equal(manifest.id, "pf2e-all-edge-vision");
 assert.equal(manifest.compatibility.minimum, "13");
-assert.equal(manifest.compatibility.maximum, "14");
+assert.equal(manifest.compatibility.maximum, "15");
 assert.ok(Array.isArray(manifest.authors) && manifest.authors.length > 0, "At least one author is required");
 for (const author of manifest.authors) {
   assert.ok(typeof author?.name === "string" && author.name.trim(), "Each author needs a name");
